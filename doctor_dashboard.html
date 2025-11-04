@@ -1,0 +1,173 @@
+<!-- doctor_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Dashboard</title>
+
+  <!-- ✅ Auto Refresh Every 15 Seconds -->
+  <meta http-equiv="refresh" content="15">
+
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+      margin-bottom: 10px;
+    }
+
+    .summary {
+      font-size: 16px;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .filter-box {
+      margin-bottom: 25px;
+    }
+
+    .filter-box input,
+    .filter-box select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .patient-card {
+      background: #111;
+      border: 2px solid #00ffff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    }
+
+    .patient-card img {
+      width: 250px;
+      border-radius: 10px;
+      border: 2px solid #00ffff;
+      margin-top: 15px;
+    }
+
+    .highlight {
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .today-badge {
+      color: #0f0;
+      font-weight: bold;
+      margin-left: 10px;
+      font-size: 14px;
+    }
+
+    .priority-high {
+      color: red;
+      font-weight: bold;
+    }
+
+    .priority-medium {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .priority-low {
+      color: lightgreen;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      padding: 10px 20px;
+      background-color: #00ffff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 20px;
+      display: inline-block;
+    }
+
+    .logout-btn:hover {
+      background-color: #000;
+      color: #00ffff;
+      box-shadow: 0 0 15px #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, Dr. {{ doctor_name }}</h1>
+  <div class="summary">Total Patients in Queue: <strong>{{ total }}</strong></div>
+
+  <!-- ✅ Filter/Search Inputs -->
+  <div class="filter-box">
+    <input type="text" id="searchName" placeholder="Search by Patient Name...">
+    <select id="priorityFilter">
+      <option value="">Filter by Priority</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+
+  <!-- ✅ Patient Cards -->
+  <div id="patientContainer">
+    {% for p in patients %}
+    <div class="patient-card" data-name="{{ p.patient_name | lower }}" data-priority="{{ p.priority }}">
+      <p><strong>Patient Name:</strong> <span class="highlight">{{ p.patient_name }}</span>
+        {% if p.is_today %}<span class="today-badge">🟢 Today</span>{% endif %}
+      </p>
+      <p><strong>Visitor Name:</strong> {{ p.visitor }}</p>
+      <p><strong>Referring Doctor:</strong> {{ p.ref_doctor }}</p>
+      <p><strong>Hospital:</strong> {{ p.hospital }}</p>
+      <p><strong>Visiting Doctor:</strong> {{ p.visit_doctor }}</p>
+      <p><strong>Injury Type:</strong> {{ p.injury_type }}</p>
+      <p><strong>Injury Date:</strong> {{ p.injury_date }}</p>
+      <p><strong>Scan Submitted At:</strong> {{ p.timestamp }}</p>
+      <p><strong>Detected Body Part:</strong> {{ p.part }}</p>
+      <p><strong>Priority:</strong>
+        <span class="priority-{{ p.priority | lower }}">
+          {{ p.priority }}
+        </span>
+      </p>
+      <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="X-ray Image">
+    </div>
+    {% endfor %}
+  </div>
+
+  <a href="/logout" class="logout-btn">Logout</a>
+
+  <script>
+    const searchInput = document.getElementById('searchName');
+    const prioritySelect = document.getElementById('priorityFilter');
+    const cards = document.querySelectorAll('.patient-card');
+
+    function filterCards() {
+      const name = searchInput.value.toLowerCase();
+      const priority = prioritySelect.value;
+
+      cards.forEach(card => {
+        const cardName = card.getAttribute('data-name');
+        const cardPriority = card.getAttribute('data-priority');
+        const nameMatch = !name || cardName.includes(name);
+        const priorityMatch = !priority || cardPriority === priority;
+
+        card.style.display = (nameMatch && priorityMatch) ? 'block' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    prioritySelect.addEventListener('change', filterCards);
+  </script>
+</body>
+</html>

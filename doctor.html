@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Home - AI Triage System</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #000000, #0a0a0a);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #00ffff;
+      text-shadow: 0 0 15px #0ff;
+      margin-bottom: 50px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    h1 img {
+      width: 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 30px;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background-color: #00ffff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #0ff;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #000;
+      color: #00ffff;
+      box-shadow: 0 0 25px #0ff, 0 0 50px #0ff;
+    }
+
+    .footer-note {
+      position: absolute;
+      bottom: 20px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <img src="https://img.icons8.com/ios-filled/50/stethoscope.png" alt="Stethoscope">
+    Doctor Portal
+  </h1>
+
+  <div class="btn-group">
+    <a href="/dashboard" class="btn">View Patient Queue</a>
+    <a href="/logout" class="btn">Logout</a>
+  </div>
+
+  <div class="footer-note">Powered by AI Scan Triage System</div>
+</body>
+</html>

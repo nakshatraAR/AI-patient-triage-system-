@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Triage System - Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+      width: 360px;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease;
+      text-align: center;
+    }
+    .login-box img {
+      width: 70px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 5px #0ff);
+    }
+    .login-box h2 {
+      color: #00ffff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ffff;
+    }
+    .login-box input,
+    .login-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: rgba(0, 0, 0, 0.3);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .login-box input:focus,
+    .login-box select:focus {
+      box-shadow: 0 0 10px #00ffff;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #00ffff;
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .login-box button:hover {
+      background: #00e0e0;
+      box-shadow: 0 0 15px #00ffff;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #ccc;
+      margin-top: 15px;
+    }
+    .doctor-name-box {
+      display: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 400px) {
+      .login-box { width: 90%; padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png" alt="Hospital Logo">
+    <h2>Login Portal</h2>
+
+    <form method="POST" action="/loginform" onsubmit="return validateForm()">
+      <input type="text" name="username" id="username" placeholder="Username" required>
+      <input type="password" name="password" id="password" placeholder="Password" required>
+
+      <select name="user" id="userType" required>
+        <option value="">Select User Type</option>
+        <option value="doctor">Doctor</option>
+        <option value="patient">Patient</option>
+      </select>
+
+      <!-- Wrapped doctor input field -->
+      <div class="doctor-name-box" id="doctorNameBox">
+        <input type="text" name="visit_doctor_name" id="visitDoctorField" placeholder="Enter Your Name (Doctor)">
+      </div>
+
+      <button type="submit" id="loginBtn">Login</button>
+    </form>
+
+    <div class="footer-note">
+      © 2025 AI Scan Triage System
+    </div>
+  </div>
+
+  <script>
+    const userType = document.getElementById("userType");
+    const doctorNameBox = document.getElementById("doctorNameBox");
+    const visitDoctorField = document.getElementById("visitDoctorField");
+
+    userType.addEventListener("change", function () {
+      if (this.value === "doctor") {
+        doctorNameBox.style.display = "block";
+        visitDoctorField.required = true;
+      } else {
+        doctorNameBox.style.display = "none";
+        visitDoctorField.required = false;
+      }
+    });
+
+    function validateForm() {
+      if (!userType.value) {
+        alert("Please select user type");
+        return false;
+      }
+      document.getElementById("loginBtn").innerText = "Logging in...";
+      return true;
+    }
+  </script>
+</body>
+</html>

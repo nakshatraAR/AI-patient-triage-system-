@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Result</title>
+    <style>
+        body {
+            background-color: #101010;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+        .container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            width: 80%;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        h2 {
+            color: #00ffff;
+        }
+        .info-box {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .info-box strong {
+            color: #0ff;
+        }
+        .priority-high {
+            color: red;
+            font-weight: bold;
+        }
+        .priority-medium {
+            color: orange;
+            font-weight: bold;
+        }
+        .priority-low {
+            color: lightgreen;
+            font-weight: bold;
+        }
+        .xray-image {
+            width: 300px;
+            margin: 20px auto;
+            border: 4px solid #0ff;
+            border-radius: 10px;
+        }
+        .download-btn {
+            padding: 12px 25px;
+            background-color: #0ff;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            box-shadow: 0 0 20px #0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Scan Analysis Result</h2>
+
+        <div class="info-box">
+            <p><strong>Patient Name:</strong> {{ patient.patient_name }}</p>
+            <p><strong>Age:</strong> {{ patient.age }}</p>
+            <p><strong>Gender:</strong> {{ patient.gender }}</p>
+            <p><strong>Visitor Name:</strong> {{ patient.visitor }}</p>
+            <p><strong>Referring Doctor:</strong> {{ patient.ref_doctor }}</p>
+            <p><strong>Visiting Doctor:</strong> {{ patient.visit_doctor }}</p>
+            <p><strong>Hospital:</strong> {{ patient.hospital }}</p>
+            <p><strong>Date of Injury:</strong> {{ patient.injury_date }}</p>
+            <p><strong>Injury Type:</strong> {{ patient.injury_type }}</p>
+            <p><strong>Scan Submitted At:</strong> {{ patient.timestamp }}</p>
+            <p><strong>Detected Body Part:</strong> {{ patient.part }}</p>
+            <p><strong>Priority Level:</strong> 
+                <span class="priority-{{ patient.priority | lower }}">
+                    {{ patient.priority }}
+                </span>
+            </p>
+        </div>
+
+        <h3>X-ray Image Preview:</h3>
+        <img src="{{ url_for('static', filename='uploads/' + patient.image) }}" alt="X-ray Image" class="xray-image">
+
+        <br><br>
+        <a class="download-btn" href="/download_pdf/{{ loop.index0 if loop and loop.index0 is defined else 0 }}">Download PDF Report</a>
+    </div>
+</body>
+</html>
